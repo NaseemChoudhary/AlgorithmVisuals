@@ -1,0 +1,177 @@
+:root {
+  /* Color Palette - Dark */
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-tertiary: #334155;
+  --color-match: #22c55e;
+  --color-mismatch: #ef4444;
+  --color-jump: #3b82f6;
+  --color-neutral: #6b7280;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --panel-bg: rgba(30, 41, 59, 0.7);
+  --panel-bg-hover: rgba(51, 65, 85, 0.75);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --chip-bg: var(--bg-tertiary);
+  --chip-border: rgba(255, 255, 255, 0.1);
+  --badge-red-bg: rgba(239, 68, 68, 0.2);
+  --badge-red-fg: #fca5a5;
+  --badge-red-border: rgba(239, 68, 68, 0.3);
+  --badge-green-bg: rgba(34, 197, 94, 0.2);
+  --badge-green-fg: #86efac;
+  --badge-green-border: rgba(34, 197, 94, 0.3);
+  --glow-a: #60a5fa;
+  --glow-b: #a78bfa;
+
+  /* Typography */
+  --font-ui: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+
+  /* Transistions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme='light'] {
+  --bg-primary: #f4f7fb;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #e2e8f0;
+  --color-match: #16a34a;
+  --color-mismatch: #dc2626;
+  --color-jump: #2563eb;
+  --color-neutral: #64748b;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --panel-bg: rgba(255, 255, 255, 0.85);
+  --panel-bg-hover: rgba(248, 250, 252, 0.95);
+  --border-strong: rgba(15, 23, 42, 0.2);
+  --chip-bg: #e2e8f0;
+  --chip-border: rgba(15, 23, 42, 0.12);
+  --badge-red-bg: rgba(220, 38, 38, 0.12);
+  --badge-red-fg: #b91c1c;
+  --badge-red-border: rgba(220, 38, 38, 0.24);
+  --badge-green-bg: rgba(22, 163, 74, 0.14);
+  --badge-green-fg: #166534;
+  --badge-green-border: rgba(22, 163, 74, 0.26);
+  --glow-a: #2563eb;
+  --glow-b: #9333ea;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--chip-border);
+  border-radius: 12px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: var(--font-ui);
+}
+
+.btn-primary {
+  background-color: var(--color-jump);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #2563eb;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: var(--chip-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--chip-border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--panel-bg-hover);
+}
+
+.char-cell {
+  width: 40px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  transition: all var(--transition-normal);
+}
+
+.char-cell.match {
+  background-color: rgba(34, 197, 94, 0.15);
+  border-color: var(--color-match);
+  color: var(--color-match);
+  text-shadow: 0 0 8px rgba(34, 197, 94, 0.4);
+}
+
+.char-cell.mismatch {
+  background-color: rgba(239, 68, 68, 0.15);
+  border-color: var(--color-mismatch);
+  color: var(--color-mismatch);
+  text-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
+}
+
+.char-cell.jump {
+  background-color: rgba(59, 130, 246, 0.15);
+  border-color: var(--color-jump);
+  color: var(--color-jump);
+}
+
+.char-cell.neutral {
+  background-color: var(--chip-bg);
+  color: var(--text-primary);
+}
+
+.char-cell.inactive {
+  opacity: 0.3;
+  filter: grayscale(1);
+}
+
+/* Fancy Glowing Effects */
+.glow-text {
+  background: linear-gradient(to right, var(--glow-a), var(--glow-b));
+  -webkit-background-clip: text;
+  color: transparent;
+}
