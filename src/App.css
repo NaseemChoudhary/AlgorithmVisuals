@@ -55,13 +55,3 @@
   background: var(--panel-bg-hover);
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
 }
-
-.content-wrapper {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
-  width: 100%;
-  padding-bottom: 2rem;
-}

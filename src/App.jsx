@@ -1,26 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
-import Hero from './components/Hero';
-import NaiveDemo from './components/NaiveDemo';
-import LPSBuilder from './components/LPSBuilder';
-import KMPMatcher from './components/KMPMatcher';
-import ComparisonSection from './components/ComparisonSection';
-import Playground from './components/Playground';
+import AlgorithmCatalog from './components/AlgorithmCatalog';
+import KMPPage from './components/KMPPage';
 import './App.css';
 
 function App() {
-  const [globalText, setGlobalText] = useState("ABABDABACDABABCABAB");
-  const [globalPattern, setGlobalPattern] = useState("ABABCABAB");
   const [theme, setTheme] = useState(() => localStorage.getItem('kmp-theme') || 'dark');
+  const [selectedAlgorithm, setSelectedAlgorithm] = useState(null);
 
-  const handleUpdate = (t, p) => {
-    if (t.length > 0 && p.length > 0 && p.length <= t.length) {
-      setGlobalText(t);
-      setGlobalPattern(p);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      alert("Please ensure the text is longer than the pattern, and both are not empty.");
-    }
+  const showAlgorithm = (algorithm) => {
+    setSelectedAlgorithm(algorithm);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   useEffect(() => {
@@ -39,14 +29,11 @@ function App() {
         {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
         {theme === 'dark' ? 'Light' : 'Dark'}
       </button>
-      <Hero />
-      <div className="content-wrapper">
-        <NaiveDemo text={globalText} pattern={globalPattern} />
-        <LPSBuilder pattern={globalPattern} />
-        <KMPMatcher text={globalText} pattern={globalPattern} />
-        <ComparisonSection text={globalText} pattern={globalPattern} />
-        <Playground onGlobalUpdate={handleUpdate} />
-      </div>
+      {selectedAlgorithm !== 'kmp' ? (
+        <AlgorithmCatalog onSelect={showAlgorithm} />
+      ) : (
+        <KMPPage onBack={() => showAlgorithm(null)} />
+      )}
       <footer style={{textAlign: 'center', padding: '2rem', color: 'var(--text-secondary)', fontSize: '0.875rem'}}>
         Built for algorithm visual learners.
       </footer>

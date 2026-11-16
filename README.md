@@ -1,16 +1,31 @@
-# React + Vite
+# Algorithm Visuals
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive home for learning algorithms through step-by-step visualizations. The landing page is an algorithm library: choose an available algorithm to open its visualizer. The library is designed to grow as more visualizations are added.
 
-Currently, two official plugins are available:
+## Available algorithms
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Knuth-Morris-Pratt (KMP) string matching** — explore pattern matching, the LPS table, and how KMP avoids repeated comparisons. The visualizer also includes a naive matching demonstration for comparison.
 
-## React Compiler
+Only KMP is currently available as a complete visualization. The naive matcher is part of the KMP learning experience, not a separate library entry.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Getting started
 
-## Expanding the ESLint configuration
+Requirements: Node.js and npm.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```sh
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite. The first page lists available algorithms; select **Knuth-Morris-Pratt (KMP)** to open its interactive visualizer. Its content is organized into **Overview**, **Visualize**, **Compare**, and **Playground** tabs. Use **All algorithms** to return to the library.
+
+## Scripts
+
+- `npm run dev` — start the development server.
+- `npm run build` — create a production build in `dist/`.
+- `npm run preview` — preview the production build locally.
+- `npm run lint` — run ESLint.
+
+## Adding an algorithm
+
+The KMP page and its sections are kept together in `src/components/KMPPage.jsx`; its algorithm stepper logic and styling remain in separate hook and CSS files. Add a catalog entry in `src/components/AlgorithmCatalog.jsx` and connect its ID to the matching page in `src/App.jsx`. Keep the library limited to algorithms that have an implemented visualizer; update this README's **Available algorithms** list when one is ready.
